@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Inteligencia Artificial
+title: Aprendizaje de Máquina
 ---
-[Curso: Inteligencia Artificial](index)
+[Curso: Aprendizaje de Máquina](index)
 
 # Introducción al preprocesamiento e ingeniería de datos
 
