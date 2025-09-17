@@ -66,18 +66,9 @@ La normalización escala los datos a un rango común (ej. \[0,1]) para evitar qu
 
 #### Ejercicio
 
+<img src="/image/ia/ldr.png" width="400"/>
+
 Normalizamos la lectura de un **LDR** en Arduino.
-
-```mermaid
-graph LR
-  VCC["5V (Arduino Nano)"] --- LDR["LDR"]
-  LDR --- Nodo["Nodo de salida"]
-  Res["Resistencia 10kΩ"] --- Nodo
-  Nodo --- A0["A0 (Arduino Nano)"]
-  Res --- GND["GND (Arduino Nano)"]
-
-```
-
 
 ```cpp
 int sensorPin = A0;  // LDR
@@ -111,6 +102,8 @@ Los outliers son datos fuera del rango esperado. Se identifican con el criterio 
 Usando el **LM35**, un valor de 150 °C sería un outlier si la media en el salón es de 25 °C con σ = 2 °C. Estos valores erróneos afectan al entrenamiento del modelo.
 
 #### Ejercicio
+
+<img src="/image/ia/lm35.png" width="400"/>
 
 **Script de Arduino (LM35 → °C por Serial)**
 ```cpp
@@ -279,3 +272,6 @@ print("Valores procesados:", imputados)
 * Gana el equipo que **corrija los datos primero** aplicando alguna técnica vista (normalización, imputación o eliminación de outliers).
 * Se premia con recompensa sorpresa  al equipo ganador.
 
+## Actividad Extra
+
+Si quieres aprender más sobre este tema, te invito a revisar [este material](preparacion_limpieza_datos_extra).
