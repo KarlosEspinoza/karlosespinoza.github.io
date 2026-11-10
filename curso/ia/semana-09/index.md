@@ -22,6 +22,8 @@ Tu sistema debe:
 
 Equipos: cada integrante actualiza y hace push de su autoevaluación privada (`<codigo>.csv`) antes de la revisión.
 
+Equipos: qué entrega el proyecto integrador en esta revisión, y con qué archivos, está explicado en [Proyecto integrador: cómo se entrega este avance](#entrega-integrador).
+
 ## Durante la clase (revisión)
 
 La sesión se dedica a las preguntas (orales o escritas): una sobre tu trabajo y otra sobre los temas vistos. Se revisan las prácticas y el proyecto integrador.
@@ -30,6 +32,132 @@ La sesión se dedica a las preguntas (orales o escritas): una sobre tu trabajo y
 
 - Prácticas: evidencias 50%, BITACORA.md 30%, preguntas 20%.
 - Proyecto integrador: evidencias 45%, BITACORA.md 25%, preguntas 20%, autoevaluación entre pares 10%.
+
+---
+
+## Proyecto integrador: cómo se entrega este avance {#entrega-integrador}
+
+### La idea general {#integrador-idea}
+
+El integrador de esta revisión es **tu proyecto individual, hecho para los tres sensores del equipo**. Cada paso que hiciste por tu cuenta (leer el sensor, adquirir, limpiar, extraer features, entrenar, cerrar el bucle), el equipo lo hace ahora con los tres sensores. No hay que inventar nada nuevo: hay que repetir lo que ya saben, pero de forma que los tres módulos funcionen juntos.
+
+Si dos integrantes trabajaron su proyecto individual a frecuencias distintas, eso está bien para el individual y no se cambia. Lo que sigue aplica solo al repositorio del equipo.
+
+### Los tres sensores a la misma frecuencia {#integrador-frecuencia}
+
+En la semana 6 les dije que igualar la frecuencia de muestreo era opcional. Para el integrador sí la tienen que igualar: **los tres sensores se presentan a la misma $f_s$**.
+
+La razón es práctica. Si cada sensor muestrea a su propio ritmo, las ventanas de cada módulo duran distinto, `leer_sensor.py` y `adquirir.py` terminan siendo tres programas diferentes, y el controlador central no puede leer a los tres en el mismo ciclo. Con la misma $f_s$, todo lo que vimos en clase se aplica igual a los tres.
+
+Cómo hacerlo:
+
+1. **Elijan la $f_s$ del sensor más lento** del equipo. Un sensor rápido puede bajar su frecuencia sin problema; uno lento no puede subirla. Por ejemplo, si alguien usa el TCS3200 (unos 30 Hz), esa es la $f_s$ de los tres.
+2. **Un solo sketch lee los tres sensores** en el mismo ciclo y manda una sola línea con los tres valores, separados por coma (el formato común que acordaron en la semana 2, y el mismo del bloque extra de esa semana). Así la frecuencia es la misma por construcción.
+3. **Usen el mismo `N_MUESTRAS`** en los tres módulos, para que las ventanas duren lo mismo.
+4. **Anoten en el `README.md` del equipo** la $f_s$ elegida, el `N_MUESTRAS` y por qué. Si a algún módulo le afectó bajar la frecuencia (por ejemplo, una feature de la FFT que dejó de servir), escríbanlo también: es material para las preguntas de la revisión.
+
+### Las gráficas: una por dominio {#integrador-graficas}
+
+La página del proyecto integrador dice que el equipo visualiza las señales "en una sola gráfica". Para esta revisión se vale así:
+
+- **Señales crudas:** una sola figura con **un subplot por sensor** (uno arriba del otro, el mismo eje de tiempo). Como los tres van a la misma $f_s$, se pueden comparar directo.
+- **Features y clases (dispersión):** **una figura por dominio**. Cada módulo tiene sus propias features (así lo acordamos en la semana 5, y no se igualan a la fuerza), así que no tiene sentido ponerlos en el mismo plano. Cada figura va coloreada con las clases de ese dominio.
+- **Matriz de confusión:** una por dominio, la del modelo de cada módulo.
+
+### Los archivos que entregan {#integrador-archivos}
+
+La estructura es la de su repositorio individual, repetida una vez por dominio, más una carpeta `pipeline/` con lo que es de todo el equipo:
+
+```
+integrador-ia/
+  README.md            <- integrantes, dominios, fs y N_MUESTRAS comunes,
+                          orden de limpieza y features de cada dominio
+  BITACORA.md          <- la bitacora del equipo
+  equipo.csv           <- el mismo de la semana 1
+
+  pipeline/            <- lo compartido por el equipo
+    sensores.ino       <- un solo sketch: lee los tres sensores a la misma fs
+    leer_sensores.py   <- lee la linea de tres valores y grafica las tres senales
+    controlador.py     <- carga los tres modelos, decide y arbitra
+    control/
+      control.ino      <- recibe la decision y mueve el actuador
+    figuras/
+      senales.png      <- las tres senales, un subplot por sensor
+
+  dominio_<nombre>/    <- uno por integrante, con el nombre de su dominio en equipo.csv
+    adquirir.py        -> datos/datos.csv
+    limpiar.py         -> datos/datos_limpios.csv
+    features.py        -> datos/features.csv
+    entrenar.py        -> modelo.pkl
+    modelo.pkl         <- diccionario con modelo, escalador y columnas (semana 7)
+    datos/
+    figuras/
+      features.png     <- dispersion coloreada por las clases de este dominio
+      confusion.png    <- matriz de confusion de este modelo
+```
+
+Por ejemplo, un equipo con los dominios `material`, `tamano` y `anomalias` tiene las carpetas `dominio_material/`, `dominio_tamano/` y `dominio_anomalias/`.
+
+Dos aclaraciones:
+
+- **Si ya tienen sus archivos con otros nombres o en otras carpetas, no los muevan ahora.** Agreguen al `README.md` una lista corta que diga dónde está cada cosa de la lista de arriba. Lo que reviso es que cada pieza exista y funcione, no el nombre de la carpeta.
+- **Los datos son de los tres sensores a la misma $f_s$**, no los de su proyecto individual copiados tal cual (salvo que ya coincidieran).
+
+### La BITACORA.md del equipo {#integrador-bitacora}
+
+La bitácora del equipo es libre. Vayan registrando en ella los acuerdos a los que van llegando, por qué los tomaron y cualquier observación que tengan durante el desarrollo: lo que falló, lo que tuvieron que rehacer, lo que les sorprendió.
+
+Lo único que no puede faltar para esta revisión son tres cosas, las que pide la [Revisión 1](/curso/ia/evaluacion/proyecto_integrador#revision-1):
+
+- **La integración:** cómo juntaron los módulos de cada integrante en el sistema del equipo.
+- **El arbitraje:** qué hace el controlador cuando los módulos no coinciden, y por qué lo decidieron así.
+- **El diagrama del bucle:** el flujo completo, de los sensores al actuador.
+
+Pueden ir en la entrada que quieran, como les haya ido saliendo.
+
+Un ejemplo de cómo puede verse, con dos entradas de un equipo con los dominios `material` (TCRT5000), `tamano` (HC-SR04) y `anomalias` (A3144). Los números son inventados:
+
+````markdown
+# Bitácora del equipo
+
+## Semana 6
+
+**Acuerdo:** los tres sensores muestrean a 40 Hz, con N_MUESTRAS = 60, y los
+lee un solo sketch (`pipeline/sensores.ino`).
+
+**Por qué:** el HC-SR04 es el más lento del equipo, cada medición espera el
+eco y no logramos más de 40 Hz estables. Los otros dos sí pueden bajar.
+
+**Observaciones:** el módulo de material muestreaba a 100 Hz en su proyecto
+individual. A 40 Hz ya no se ve nada arriba de 20 Hz (Nyquist), así que su
+feature `energia_alta` dejó de servir. La quitamos y su exactitud bajó de
+93% a 90%. Tuvimos que recapturar los tres datasets.
+
+## Semana 8
+
+**Acuerdo:** el controlador decide por jerarquía, no por votación:
+
+1. Si `anomalias` dice `anom_defecto`, la pieza se desvía.
+2. Si no, `material` elige la salida de la banda.
+3. `tamano` solo decide entre las dos salidas de plástico.
+
+**Por qué:** los tres módulos no contestan la misma pregunta, así que no
+tiene sentido votar entre `metal` y `grande`. Anomalías va primero porque
+dejar pasar una pieza defectuosa cuesta más que desviar una buena.
+
+**Observaciones:**
+
+```
+sensores.ino -> ventana de 3 columnas
+  -> material, tamano, anomalias (una etiqueta cada uno)
+  -> controlador.py (jerarquia) -> letra A, B, C o D
+  -> control.ino -> servo
+```
+
+A veces la ventana llega desfasada: el TCRT5000 ya vio la pieza y todavía no
+pasa frente al HC-SR04. Los dos módulos aciertan por separado pero el sistema
+se equivoca. Lo resolvimos acercando los sensores en la protoboard.
+````
 
 ---
 
