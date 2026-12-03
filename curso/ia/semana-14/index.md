@@ -41,7 +41,7 @@ Son dos entregas, cada una en su repositorio:
 | Entrega | Repositorio | Quién hace push |
 |---|---|---|
 | Prácticas | tu `clasificador-piezas-ia` | tú |
-| Proyecto integrador | el `integrador-ia` del equipo | todos los integrantes, cada quien con sus commits |
+| Proyecto integrador | el `integrador-ia` del equipo | el equipo |
 
 ### Tu sistema debe {#tu-sistema-debe}
 
@@ -139,7 +139,7 @@ Lo que se revisa:
 Lo que conviene saber:
 
 - **Valen las dos arquitecturas de la semana 10.** La [página del proyecto integrador](/curso/ia/evaluacion/proyecto_integrador#revision-2) habla de un autoencoder compartido, pero en esta revisión también vale un detector por módulo.
-- **El camino más corto es un detector por módulo**: cada integrante copia su `detector.pkl` y su `autoencoder.py` a la carpeta de su dominio en el repositorio del equipo, **con sus propios commits**. Es también la forma más directa de que el historial muestre que el equipo es de todos.
+- **El camino más corto es un detector por módulo**: cada integrante copia su `detector.pkl` y su `autoencoder.py` a la carpeta de su dominio en el repositorio del equipo. Ya lo tienen hecho en su proyecto individual.
 - **El trabajo del equipo va en `integrador-ia`**, no en tu bitácora individual. Lo que esté solo en tu repositorio cuenta para tus prácticas, no para el integrador.
 - **Una anomalía no es una clase más.** Si en tu equipo alguien tiene un dominio de "anomalías" entrenado con etiquetas, como el ejemplo de la semana 9, se queda así: es su clasificador. El detector de esta unidad es otra cosa: aprende cómo es lo normal y marca lo que no se le parece, sin que nadie le enseñe anomalías.
 - **Si el repositorio del equipo está en la cuenta de otro integrante** y no en la del representante, no lo cambien. Solo asegúrense de que yo esté agregado como colaborador (`KarlosEspinoza`): un repositorio que no puedo abrir no lo puedo revisar.
@@ -215,7 +215,7 @@ Puedes traer tu bitácora abierta.
 | **Excelente** | Las semanas 10 a 13 con su código y su evidencia (los archivos del árbol de arriba). Las decisiones están **justificadas con tus propios números**, no con opiniones |
 | **Bueno** | Las semanas 10 a 12 con su código y su evidencia: PCA, agrupamiento y autoencoder con su umbral. Puede faltar la semana 13 (el detector en el bucle de control) o alguna justificación con números |
 | **Suficiente** | Lo de la revisión 1 corre, pero falta lo central de esta unidad: hay PCA o agrupamiento, pero no hay detector de anomalías |
-| **Insuficiente** | No hay nada de la Unidad 3, no corre, o todos los commits son de los últimos días |
+| **Insuficiente** | No hay nada de la Unidad 3, o no corre |
 
 Para llegar a "excelente", además de la semana 13 cuenta **la justificación con números**. "Puse el percentil 95" vale la mitad que "puse el percentil 95 porque con el 90 tenía 4 falsas alarmas de 30 piezas normales, y en mi proceso detener la banda cuesta más que dejar pasar una pieza dudosa".
 
@@ -225,12 +225,10 @@ Las piezas raras simuladas cuentan igual que las capturadas, siempre que lo diga
 
 | Nivel | Qué se ve |
 |---|---|
-| **Excelente** | El controlador junta los módulos de todos los integrantes. Tiene, con su evidencia en el README, **al menos dos** de los cuatro avances de las semanas 10 a 13. Commits de todos los integrantes |
+| **Excelente** | El controlador junta los módulos de todos los integrantes. Tiene, con su evidencia en el README, **al menos dos** de los cuatro avances de las semanas 10 a 13 |
 | **Bueno** | El controlador de la revisión 1 corre con los módulos de todos, con un solo avance de las semanas 10 a 13 o ninguno, o con algún acuerdo sin escribir |
 | **Suficiente** | Los módulos funcionan por separado pero el controlador no corre completo |
 | **Insuficiente** | No hay un repositorio del equipo al que yo tenga acceso, o no corre |
-
-**Los commits de todos los integrantes son parte de la evidencia.** La forma más simple de que se vean es que cada quien suba su propio detector a la carpeta de su dominio y su parte de la bitácora del equipo.
 
 ### Cómo se califica la bitácora {#rubrica-bitacora}
 
@@ -239,7 +237,7 @@ Las piezas raras simuladas cuentan igual que las capturadas, siempre que lo diga
 | **Excelente** | Las semanas 10 a 13 completas. **Tus tablas llenas con tus propios números**: la tabla cruzada, la de `eps`, la de detectadas y falsas alarmas y la de acciones. Conceptos explicados con tus palabras y aplicados a tu dominio |
 | **Bueno** | Las semanas que trabajaste en el código (al menos de la 10 a la 12), con explicaciones correctas y la mayoría de las tablas llenas |
 | **Suficiente** | Faltan semanas, o las tablas están vacías o copiadas del ejemplo de la guía |
-| **Insuficiente** | No existe, o se escribió de golpe al final |
+| **Insuficiente** | No existe, o no tiene nada de las semanas 10 a 13 |
 
 Una tabla vacía se nota de inmediato y cuesta mucho, porque **tus números son el trabajo** de estas semanas.
 
