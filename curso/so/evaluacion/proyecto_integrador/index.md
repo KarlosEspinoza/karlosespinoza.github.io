@@ -13,6 +13,8 @@ El proyecto integrador es un **sistema multi-sucursal** desarrollado en equipo. 
 
 El resultado es un sistema distribuido de verdad: varios procesos independientes corriendo sobre Linux, comunicándose por sockets, con un registro central de eventos y con las tres sucursales pudiendo caerse sin arrastrar a las demás. Es el mismo tipo de arquitectura que opera un punto de venta multi-tienda como SICAR.
 
+**En este ciclo todo el sistema corre en una sola computadora.** El Servidor Central y las sucursales se conectan por **tubería**, con lo que se vio en las semanas 3 y 8 (`ProcessBuilder` y `|`). No se piden sockets ni más de una máquina; si ya lo tienen con socket dentro de la misma computadora, también vale. Lo que se revisa, el árbol del repositorio y cómo se califica están en la [semana 14](/curso/so/semana-14#integrador-entrega).
+
 ---
 
 - [Formación de equipos](#equipos)
@@ -51,7 +53,7 @@ El Servidor Central **no pertenece a nadie en particular**: es responsabilidad c
                    Servidor Central
         (registro consolidado + vista de sucursales)
                 /          |          \
-           [socket]     [socket]    [socket]
+          [tuberia]    [tuberia]   [tuberia]
               |             |            |
         Sucursal A     Sucursal B   Sucursal C
         (Restaurante)  (Farmacia)   (Libreria)
@@ -75,7 +77,7 @@ Cada sucursal es el `ServidorPedidos` de un integrante, con su propio inventario
 | **U5** Archivos | 15 | El registro del Central va indexado, con consulta cruzada: un cajero de una sucursal consulta un pedido de otra |
 | **U6** Red | 16 | Las sucursales dejan las tuberías y se conectan al Central **por socket**, en más de una computadora. Prueban los tres modos de falla |
 
-Lo que se agrega cada semana viene en la sección **Proyecto integrador** de la [página de esa semana](/curso/so).
+Lo que se agrega cada semana viene en la sección **Proyecto integrador** de la [página de esa semana](/curso/so). En este ciclo el curso cierra en la semana 13, así que las filas de U5 y U6 no se piden.
 
 ---
 
@@ -85,20 +87,24 @@ Lo que se agrega cada semana viene en la sección **Proyecto integrador** de la 
 
 ```
 integrador-so/
-  README.md            integrantes, dominios, como se corre, Y LOS ACUERDOS DEL EQUIPO
-  equipo.csv           padron del equipo: codigo,dominio, una linea por integrante
-  BITACORA.md          bitacora del equipo
+  README.md                        integrantes, dominios, como se corre y los acuerdos del equipo
+  equipo.csv                       codigo,dominio, una linea por integrante
+  BITACORA.md                      bitacora del equipo
   src/
-    ServidorCentral.java       conecta a todas las sucursales
-    ConexionSucursal.java      un hilo por sucursal conectada
-    RegistroCentral.java       el log consolidado, con su indice
-    PanelAdmin.java            cliente que monitorea todo el sistema
+    ServidorCentral.java           junta a las sucursales y escribe el log consolidado
+    ConexionSucursal.java          un hilo por sucursal, si lo separaron en su propia clase
+  sucursales/
+    <dominio-1>/                   copia del src/ y datos/ del so-proyecto de cada integrante
+    <dominio-2>/
+    <dominio-3>/
   datos/
-    central.log        eventos de todas las sucursales
-  evidencias/          salidas de terminal del sistema completo
+    central.log                    lo que el Central recibio de todas las sucursales
+  evidencias/                      salidas de terminal del sistema completo
 ```
 
-Las sucursales **no se copian aquí**: cada una vive en el repositorio individual de su dueño. Lo que el README del equipo tiene que decir es de quién es cada sucursal y cómo se lanza.
+- **Las sucursales pueden vivir copiadas aquí**, una carpeta por sucursal, para que el sistema completo se corra desde un solo clon en una sola computadora. Que **cada integrante suba la copia de su propia sucursal** con sus propios commits. Si ya las tienen en otra carpeta, no la muevan: digan en el README qué carpeta es de quién.
+- **Los nombres de los archivos del Central son sugeridos.** Si el suyo ya se llama distinto, déjenlo así y díganlo en el README. `PanelAdmin.java` y `RegistroCentral.java` no se piden.
+- **La bitácora del equipo** va en `BITACORA.md`. Si la llevaban dentro del `README.md`, también cuenta.
 
 **El `README.md` del equipo es el documento más importante del integrador**, porque es donde viven los acuerdos. Sin escribir, un acuerdo no existe. Tiene que traer, como mínimo:
 
@@ -108,8 +114,7 @@ Las sucursales **no se copian aquí**: cada una vive en el repositorio individua
 | El modelo de concurrencia (hilo por pedido o pool, y de qué tamaño) | Semana 4 |
 | El orden global de candados | Semana 7 |
 | La política de planificación del Central | Semana 10 |
-| Dónde vive el catálogo y cómo se evita que los ids se repitan entre sucursales | Semanas 11 y 15 |
-| El protocolo sucursal-Central | Semana 16 |
+| Dónde vive el catálogo | Semana 11 |
 
 ---
 
@@ -148,9 +153,9 @@ La lista contra la que se revisa está en la página de cada revisión:
 
 | Nivel | Qué se ve en las evidencias |
 |---|---|
-| Excelente | El sistema completo corre de punta a punta, montado en más de una máquina. Los acuerdos están escritos y se respetan en las tres sucursales. Los modos de falla están probados con evidencia. Commits de **todos** los integrantes, repartidos en el semestre |
-| Bueno | El sistema corre y las sucursales se conectan, con algún acuerdo sin escribir o algún modo de falla sin probar |
-| Suficiente | Las piezas funcionan por separado pero el sistema integrado no arranca completo |
+| Excelente | El Central junta a todas las sucursales en una sola computadora y deja `datos/central.log`. Tiene, con su evidencia, **al menos dos** de los avances de las semanas 10 a 13 que pide la [semana 14](/curso/so/semana-14#integrador-entrega). Los acuerdos están escritos en el README. Commits de **todos** los integrantes |
+| Bueno | El Central corre y las sucursales se conectan a él, con algún acuerdo sin escribir o sin avances medidos de las semanas 10 a 13 |
+| Suficiente | Las sucursales funcionan por separado pero el sistema integrado no arranca completo |
 | Insuficiente | No corre, o el historial muestra que lo hizo una sola persona |
 
 **Los commits de todos los integrantes son parte de la evidencia.** Un repositorio donde el 90% de los commits son de una persona dice algo, y lo dice antes de que nadie pregunte.
