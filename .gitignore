@@ -69,3 +69,37 @@ _site
 # Este repositorio es publico. La plantilla vacia se llama alumnos_ejemplo.csv.
 **/alumnos.csv
 __pycache__/
+
+# Material interno: vive en el repo privado KarlosEspinoza/cursos (~/gh/cursos).
+# Aqui solo hay enlaces simbolicos hacia alla, para que los scripts y Claude Code
+# lo encuentren en la misma ruta. Nunca se suben a este repositorio publico.
+/CLAUDE.md
+/curso/am/prompt.md
+/curso/linux/prompt.md
+/curso/ia/CLAUDE.md
+/curso/ia/classroom.md
+/curso/ia/mejoras.md
+/curso/ia/prompt_circ.md
+/curso/ia/recurso
+/curso/mim/CLAUDE.md
+/curso/mim/prompt_gamificacion.md
+/curso/mim/prompt_tarea.md
+/curso/mim/prompt_tema.md
+/curso/python/semana_mec_26A/todo.md
+/curso/recursos
+/curso/senal/CLAUDE.md
+/curso/senal/README.md
+/curso/senal/estrategia.md
+/curso/senal/roadmap.md
+/curso/so/CLAUDE.md
+/curso/so/PROMPT-REDISENO.md
+/curso/so/classroom.md
+/curso/so/prompt.md
+/curso/so/recurso
+CLAUDE.md
+classroom.md
+mejoras.md
+prompt*.md
+PROMPT*.md
+recurso
+recursos
