@@ -101,5 +101,6 @@ exclude:
   # Lo que de verdad no debe salir del control del asesor va en el repositorio
   # privado so-profesor, no aqui.
   - "**/classroom.md"
+  - "**/mejoras.md"
   - "**/recurso/**"
   - "**/recursos/**"
