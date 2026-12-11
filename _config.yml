@@ -102,5 +102,6 @@ exclude:
   # privado so-profesor, no aqui.
   - "**/classroom.md"
   - "**/mejoras.md"
+  - "**/notas.md"
   - "**/recurso/**"
   - "**/recursos/**"
